@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TerraVerde EcoFeria — Panel Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,900&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-deep:   #0a2e1a;
+      --green-mid:    #0f5132;
+      --green-bright: #1a8a52;
+      --green-neon:   #39e07a;
+      --emerald:      #00c96c;
+      --lime:         #b8f563;
+      --sky:          #7df9d0;
+      --white:        #f0faf4;
+      --glass-bg:     rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.12);
+      --danger:       #ff6b6b;
+      --warning:      #ffd93d;
+      --success:      #39e07a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--green-deep);
+      color: var(--white);
+      min-height: 100vh;
+    }
+
+    /* BG */
+    .bg-canvas {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background: linear-gradient(135deg, #07200f 0%, #0a2e1a 50%, #06180d 100%);
+    }
+    .bg-canvas::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 50% 40% at 10% 10%, rgba(57,224,122,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 90% 80%, rgba(0,201,108,0.07) 0%, transparent 60%);
+    }
+
+    /* LAYOUT */
+    .layout { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 260px; flex-shrink: 0;
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(24px);
+      border-right: 1px solid var(--glass-border);
+      padding: 32px 20px;
+      display: flex; flex-direction: column; gap: 8px;
+      position: sticky; top: 0; height: 100vh;
+    }
+    .sidebar-logo {
+      font-family: 'Fraunces', serif; font-size: 1.4rem; font-weight: 900;
+      background: linear-gradient(90deg, var(--green-neon), var(--lime));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 8px; padding: 0 12px;
+    }
+    .sidebar-logo span { font-style: italic; }
+    .sidebar-sub { font-size: .72rem; color: rgba(240,250,244,0.4); text-transform: uppercase; letter-spacing: .1em; padding: 0 12px; margin-bottom: 24px; }
+    .sidebar-section { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: rgba(240,250,244,0.35); padding: 0 12px; margin: 16px 0 6px; }
+    .nav-link {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 14px; border-radius: 12px;
+      color: rgba(240,250,244,0.65); text-decoration: none; font-size: .88rem; font-weight: 500;
+      transition: all .2s; cursor: pointer; border: none; background: none; width: 100%;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.07); color: var(--white); }
+    .nav-link.active { background: rgba(57,224,122,0.12); color: var(--green-neon); border: 1px solid rgba(57,224,122,0.2); }
+    .nav-link .icon { font-size: 1.1rem; }
+    .badge-pill {
+      margin-left: auto; background: rgba(57,224,122,0.2); color: var(--green-neon);
+      font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 100px;
+    }
+    .sidebar-bottom { margin-top: auto; padding-top: 24px; border-top: 1px solid var(--glass-border); }
+    .sidebar-bottom a {
+      display: flex; align-items: center; gap: 10px;
+      color: rgba(240,250,244,0.5); text-decoration: none; font-size: .85rem;
+      padding: 10px 12px; border-radius: 10px; transition: color .2s;
+    }
+    .sidebar-bottom a:hover { color: var(--white); }
+
+    /* MAIN */
+    .main-content { flex: 1; padding: 36px 40px; overflow-y: auto; }
+
+    /* TOP BAR */
+    .topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 40px; }
+    .topbar-title { font-family: 'Fraunces', serif; font-size: 2rem; font-weight: 900; }
+    .topbar-title span { font-style: italic; color: var(--green-neon); }
+    .topbar-actions { display: flex; gap: 12px; }
+    .btn-action {
+      display: flex; align-items: center; gap: 8px;
+      padding: 10px 20px; border-radius: 100px; border: none; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; font-size: .85rem; font-weight: 600;
+      transition: all .2s;
+    }
+    .btn-primary-sm {
+      background: linear-gradient(135deg, var(--green-bright), var(--emerald));
+      color: white; box-shadow: 0 6px 20px rgba(0,201,108,0.3);
+    }
+    .btn-primary-sm:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(0,201,108,0.4); }
+    .btn-ghost {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px); color: var(--white);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.10); }
+
+    /* KPI CARDS */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 40px; }
+    .kpi-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px); border-radius: 20px; padding: 28px;
+      transition: all .3s;
+    }
+    .kpi-card:hover { transform: translateY(-4px); border-color: rgba(57,224,122,0.25); }
+    .kpi-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+    .kpi-num { font-family: 'Fraunces', serif; font-size: 2.4rem; font-weight: 900; color: var(--green-neon); line-height: 1; }
+    .kpi-label { font-size: .78rem; color: rgba(240,250,244,0.55); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+    .kpi-trend { font-size: .75rem; margin-top: 8px; color: var(--emerald); }
+
+    /* TOOLBAR */
+    .table-toolbar {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 20px; flex-wrap: wrap;
+    }
+    .search-box {
+      flex: 1; min-width: 200px;
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px); border-radius: 12px;
+      display: flex; align-items: center; gap: 10px; padding: 10px 16px;
+    }
+    .search-box input {
+      background: none; border: none; outline: none;
+      color: var(--white); font-family: 'DM Sans', sans-serif; font-size: .9rem; flex: 1;
+    }
+    .search-box input::placeholder { color: rgba(240,250,244,0.3); }
+    .filter-select {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px); border-radius: 12px;
+      color: var(--white); font-family: 'DM Sans', sans-serif; font-size: .9rem;
+      padding: 10px 16px; outline: none; cursor: pointer;
+    }
+    .filter-select option { background: #0f5132; }
+
+    /* TABLE */
+    .table-card {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      backdrop-filter: blur(24px); border-radius: 24px; overflow: hidden;
+    }
+    .table-scroll { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 800px; }
+    thead { background: rgba(57,224,122,0.06); border-bottom: 1px solid var(--glass-border); }
+    th {
+      padding: 16px 20px; text-align: left;
+      font-size: .72rem; font-weight: 700; letter-spacing: .09em;
+      text-transform: uppercase; color: rgba(240,250,244,0.55);
+      white-space: nowrap;
+    }
+    th input[type="checkbox"] { accent-color: var(--green-neon); cursor: pointer; }
+    td { padding: 15px 20px; font-size: .88rem; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255,255,255,0.03); }
+
+    .td-name { font-weight: 600; }
+    .td-mono { font-family: 'DM Mono', monospace; font-size: .82rem; color: rgba(240,250,244,0.65); }
+    .td-area { font-size: .8rem; }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 12px; border-radius: 100px; font-size: .75rem; font-weight: 600;
+    }
+    .badge-pending  { background: rgba(255,217,61,0.15);  color: var(--warning); border: 1px solid rgba(255,217,61,0.3); }
+    .badge-approved { background: rgba(57,224,122,0.15);  color: var(--success); border: 1px solid rgba(57,224,122,0.3); }
+    .badge-rejected { background: rgba(255,107,107,0.15); color: var(--danger);  border: 1px solid rgba(255,107,107,0.3); }
+
+    .area-chip {
+      background: rgba(125,249,208,0.1); border: 1px solid rgba(125,249,208,0.2);
+      color: var(--sky); padding: 3px 10px; border-radius: 8px; font-size: .75rem;
+    }
+
+    /* Row actions */
+    .row-actions { display: flex; gap: 6px; }
+    .act-btn {
+      width: 30px; height: 30px; border-radius: 8px; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: .85rem;
+      transition: all .2s;
+    }
+    .act-approve { background: rgba(57,224,122,0.15); color: var(--success); }
+    .act-approve:hover { background: rgba(57,224,122,0.3); }
+    .act-reject  { background: rgba(255,107,107,0.15); color: var(--danger); }
+    .act-reject:hover  { background: rgba(255,107,107,0.3); }
+    .act-view    { background: rgba(125,249,208,0.12); color: var(--sky); }
+    .act-view:hover    { background: rgba(125,249,208,0.25); }
+    .act-delete  { background: rgba(255,107,107,0.10); color: rgba(255,107,107,0.7); }
+    .act-delete:hover  { background: rgba(255,107,107,0.25); color: var(--danger); }
+
+    /* EMPTY / LOADING */
+    .empty-state {
+      text-align: center; padding: 80px 20px;
+      color: rgba(240,250,244,0.4);
+    }
+    .empty-state .empty-icon { font-size: 4rem; display: block; margin-bottom: 16px; }
+    .empty-state h3 { font-family: 'Fraunces', serif; font-size: 1.4rem; margin-bottom: 8px; color: rgba(240,250,244,0.7); }
+    .loading-row td { text-align: center; padding: 60px; color: rgba(240,250,244,0.4); }
+
+    /* PAGINATION */
+    .pagination {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 24px; border-top: 1px solid var(--glass-border);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .page-info { font-size: .82rem; color: rgba(240,250,244,0.5); }
+    .page-btns { display: flex; gap: 6px; }
+    .page-btn {
+      width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--glass-border);
+      background: var(--glass-bg); color: var(--white); cursor: pointer; font-size: .85rem;
+      display: flex; align-items: center; justify-content: center; transition: all .2s;
+    }
+    .page-btn:hover, .page-btn.active { background: rgba(57,224,122,0.15); border-color: rgba(57,224,122,0.3); color: var(--green-neon); }
+    .page-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 200;
+      background: rgba(0,0,0,0.7); backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      opacity: 0; pointer-events: none; transition: opacity .25s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+    .modal {
+      background: #0d3d22; border: 1px solid rgba(57,224,122,0.25);
+      border-radius: 24px; padding: 40px;
+      max-width: 560px; width: 100%;
+      box-shadow: 0 40px 100px rgba(0,0,0,0.6);
+      transform: scale(0.95); transition: transform .25s;
+    }
+    .modal-overlay.open .modal { transform: scale(1); }
+    .modal h3 { font-family: 'Fraunces', serif; font-size: 1.5rem; margin-bottom: 24px; }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .modal-field label { font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: rgba(240,250,244,0.45); display: block; margin-bottom: 4px; }
+    .modal-field p { font-size: .9rem; font-weight: 500; }
+    .modal-field.full { grid-column: 1/-1; }
+    .modal-actions { display: flex; gap: 12px; margin-top: 28px; justify-content: flex-end; }
+    .modal-close {
+      position: absolute; display: none; /* using button instead */
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 32px; right: 32px; z-index: 300;
+      padding: 14px 22px; border-radius: 14px; font-weight: 600; font-size: .88rem;
+      backdrop-filter: blur(16px); box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+      transform: translateY(20px); opacity: 0;
+      transition: all .3s; pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { background: rgba(57,224,122,0.2); border: 1px solid rgba(57,224,122,0.4); color: var(--green-neon); }
+    .toast.error   { background: rgba(255,107,107,0.2); border: 1px solid rgba(255,107,107,0.4); color: var(--danger); }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main-content { padding: 24px 20px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-canvas"></div>
+
+<div class="layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">Terra<span>Verde</span></div>
+    <div class="sidebar-sub">Panel Administrativo</div>
+
+    <div class="sidebar-section">Principal</div>
+    <button class="nav-link active"><span class="icon">👥</span> Voluntarios <span class="badge-pill" id="sideCount">0</span></button>
+
+    <div class="sidebar-section">Acciones</div>
+    <button class="nav-link" onclick="exportCSV()"><span class="icon">📥</span> Exportar CSV</button>
+    <button class="nav-link" onclick="loadData()"><span class="icon">🔄</span> Actualizar datos</button>
+
+    <div class="sidebar-bottom">
+      <a href="index.html">🌿 Ver Landing Page</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div>
+        <div class="topbar-title">Voluntarios <span>Registrados</span></div>
+        <div style="font-size:.85rem;color:rgba(240,250,244,0.5);margin-top:4px;">TerraVerde EcoFeria 2025</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-action btn-ghost" onclick="loadData()">🔄 Actualizar</button>
+        <button class="btn-action btn-primary-sm" onclick="exportCSV()">📥 Exportar CSV</button>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-icon">👥</span>
+        <div class="kpi-num" id="kpiTotal">—</div>
+        <div class="kpi-label">Total Registrados</div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon">⏳</span>
+        <div class="kpi-num" id="kpiPending" style="color:var(--warning)">—</div>
+        <div class="kpi-label">Pendientes</div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon">✅</span>
+        <div class="kpi-num" id="kpiApproved" style="color:var(--success)">—</div>
+        <div class="kpi-label">Aprobados</div>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-icon">🏫</span>
+        <div class="kpi-num" id="kpiUni">—</div>
+        <div class="kpi-label">Universidades</div>
+      </div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="table-toolbar">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Buscar por nombre, cédula, carrera..." oninput="filterTable()"/>
+      </div>
+      <select class="filter-select" id="filterArea" onchange="filterTable()">
+        <option value="">Todas las áreas</option>
+        <option value="logistica">Logística</option>
+        <option value="recepcion">Recepción</option>
+        <option value="talleres">Talleres</option>
+        <option value="comunicacion">Comunicación</option>
+        <option value="arte">Arte</option>
+        <option value="seguridad">Seguridad</option>
+        <option value="multimedia">Multimedia</option>
+        <option value="otro">Otro</option>
+      </select>
+      <select class="filter-select" id="filterEstado" onchange="filterTable()">
+        <option value="">Todos los estados</option>
+        <option value="pendiente">Pendiente</option>
+        <option value="aprobado">Aprobado</option>
+        <option value="rechazado">Rechazado</option>
+      </select>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-card">
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Cédula</th>
+              <th>Edad</th>
+              <th>Carrera</th>
+              <th>Teléfono</th>
+              <th>Área</th>
+              <th>Estado</th>
+              <th>Fecha</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr class="loading-row"><td colspan="10">⏳ Conectando con Firebase...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination" id="paginationBar" style="display:none">
+        <span class="page-info" id="pageInfo"></span>
+        <div class="page-btns" id="pageBtns"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- MODAL DETAIL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3>👤 Detalle del Voluntario</h3>
+    <div class="modal-grid" id="modalContent"></div>
+    <div class="modal-actions">
+      <button class="btn-action btn-ghost" onclick="closeModal()">Cerrar</button>
+      <button class="btn-action" id="modalApproveBtn" style="background:rgba(57,224,122,0.2);color:var(--success);border:1px solid rgba(57,224,122,0.3)">✅ Aprobar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+<script>
+// 🔴 REEMPLAZA ESTOS VALORES CON TUS CREDENCIALES DE FIREBASE
+const firebaseConfig = {
+  apiKey:            "TU_API_KEY_AQUI",
+  authDomain:        "TU_PROJECT_ID.firebaseapp.com",
+  projectId:         "TU_PROJECT_ID",
+  storageBucket:     "TU_PROJECT_ID.appspot.com",
+  messagingSenderId: "TU_MESSAGING_SENDER_ID",
+  appId:             "TU_APP_ID"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+
+// ── STATE ──
+let allData     = [];
+let filtered    = [];
+let currentPage = 1;
+const PER_PAGE  = 15;
+let selectedId  = null;
+
+const AREA_LABELS = {
+  logistica:'Logística', recepcion:'Recepción', talleres:'Talleres',
+  comunicacion:'Comunicación', arte:'Arte', seguridad:'Seguridad',
+  multimedia:'Multimedia', otro:'Donde me necesiten'
+};
+
+// ── LOAD ──
+async function loadData() {
+  document.getElementById('tableBody').innerHTML = '<tr class="loading-row"><td colspan="10">⏳ Cargando datos...</td></tr>';
+  try {
+    const snap = await db.collection('voluntarios').orderBy('timestamp','desc').get();
+    allData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    updateKPIs();
+    filterTable();
+    showToast('✅ Datos actualizados', 'success');
+  } catch(e) {
+    console.error(e);
+    document.getElementById('tableBody').innerHTML = `
+      <tr><td colspan="10" style="text-align:center;padding:60px;color:rgba(240,250,244,0.4)">
+        <div style="font-size:3rem;margin-bottom:12px">🔥</div>
+        <strong>Firebase no configurado</strong><br/>
+        <span style="font-size:.85rem">Reemplaza las credenciales en index.html y admin.html</span>
+      </td></tr>`;
+    showToast('❌ Error al cargar. Verifica Firebase.', 'error');
+  }
+}
+
+function updateKPIs() {
+  document.getElementById('kpiTotal').textContent    = allData.length;
+  document.getElementById('kpiPending').textContent  = allData.filter(d=>d.estado==='pendiente').length;
+  document.getElementById('kpiApproved').textContent = allData.filter(d=>d.estado==='aprobado').length;
+  const unis = new Set(allData.map(d=>d.universidad).filter(Boolean));
+  document.getElementById('kpiUni').textContent = unis.size || '—';
+  document.getElementById('sideCount').textContent = allData.length;
+}
+
+function filterTable() {
+  const q   = document.getElementById('searchInput').value.toLowerCase();
+  const area= document.getElementById('filterArea').value;
+  const est = document.getElementById('filterEstado').value;
+  filtered = allData.filter(d => {
+    const match = !q || [d.nombre,d.cedula,d.carrera,d.universidad,d.correo].some(v=>(v||'').toLowerCase().includes(q));
+    const matchA = !area  || d.area  === area;
+    const matchE = !est   || d.estado === est;
+    return match && matchA && matchE;
+  });
+  currentPage = 1;
+  renderTable();
+}
+
+function renderTable() {
+  const tbody = document.getElementById('tableBody');
+  if(!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="10"><div class="empty-state"><span class="empty-icon">🌿</span><h3>Sin resultados</h3><p>Ajusta los filtros o espera nuevos registros.</p></div></td></tr>`;
+    document.getElementById('paginationBar').style.display = 'none';
+    return;
+  }
+  const start = (currentPage-1)*PER_PAGE;
+  const page  = filtered.slice(start, start+PER_PAGE);
+
+  tbody.innerHTML = page.map((d,i) => {
+    const n = start+i+1;
+    const date = d.timestamp?.toDate ? d.timestamp.toDate().toLocaleDateString('es-PA',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+    const estado = d.estado||'pendiente';
+    const badgeCls = estado==='aprobado'?'badge-approved':estado==='rechazado'?'badge-rejected':'badge-pending';
+    const badgeIcon = estado==='aprobado'?'✅':estado==='rechazado'?'❌':'⏳';
+    return `<tr>
+      <td style="color:rgba(240,250,244,0.4);font-family:'DM Mono',monospace;font-size:.8rem">${n}</td>
+      <td class="td-name">${esc(d.nombre||'—')}</td>
+      <td class="td-mono">${esc(d.cedula||'—')}</td>
+      <td style="text-align:center">${d.edad||'—'}</td>
+      <td style="font-size:.85rem;color:rgba(240,250,244,0.8)">${esc(d.carrera||'—')}</td>
+      <td class="td-mono">${esc(d.telefono||'—')}</td>
+      <td class="td-area"><span class="area-chip">${AREA_LABELS[d.area]||d.area||'—'}</span></td>
+      <td><span class="badge ${badgeCls}">${badgeIcon} ${capitalizar(estado)}</span></td>
+      <td style="font-size:.8rem;color:rgba(240,250,244,0.5)">${date}</td>
+      <td><div class="row-actions">
+        <button class="act-btn act-view"    title="Ver detalle" onclick="openModal('${d.id}')">👁</button>
+        <button class="act-btn act-approve" title="Aprobar"     onclick="updateEstado('${d.id}','aprobado')">✅</button>
+        <button class="act-btn act-reject"  title="Rechazar"    onclick="updateEstado('${d.id}','rechazado')">❌</button>
+        <button class="act-btn act-delete"  title="Eliminar"    onclick="deleteReg('${d.id}')">🗑</button>
+      </div></td>
+    </tr>`;
+  }).join('');
+
+  // Pagination
+  const totalPages = Math.ceil(filtered.length/PER_PAGE);
+  document.getElementById('paginationBar').style.display = totalPages>1||filtered.length>0 ? 'flex' : 'none';
+  document.getElementById('pageInfo').textContent = `Mostrando ${start+1}–${Math.min(start+PER_PAGE,filtered.length)} de ${filtered.length}`;
+  const pageBtns = document.getElementById('pageBtns');
+  pageBtns.innerHTML = '';
+  for(let p=1;p<=totalPages;p++) {
+    const btn=document.createElement('button');
+    btn.className='page-btn'+(p===currentPage?' active':'');
+    btn.textContent=p;
+    btn.onclick=()=>{ currentPage=p; renderTable(); };
+    pageBtns.appendChild(btn);
+  }
+}
+
+// ── ACTIONS ──
+async function updateEstado(id, estado) {
+  try {
+    await db.collection('voluntarios').doc(id).update({ estado });
+    const rec = allData.find(d=>d.id===id);
+    if(rec) rec.estado = estado;
+    updateKPIs(); renderTable();
+    showToast(`✅ Estado actualizado a "${capitalizar(estado)}"`, 'success');
+  } catch(e) { showToast('❌ Error al actualizar', 'error'); }
+}
+
+async function deleteReg(id) {
+  if(!confirm('¿Estás seguro de eliminar este registro?')) return;
+  try {
+    await db.collection('voluntarios').doc(id).delete();
+    allData = allData.filter(d=>d.id!==id);
+    updateKPIs(); filterTable();
+    showToast('🗑 Registro eliminado', 'success');
+  } catch(e) { showToast('❌ Error al eliminar', 'error'); }
+}
+
+// ── MODAL ──
+function openModal(id) {
+  selectedId = id;
+  const d = allData.find(x=>x.id===id);
+  if(!d) return;
+  const date = d.timestamp?.toDate ? d.timestamp.toDate().toLocaleString('es-PA') : '—';
+  document.getElementById('modalContent').innerHTML = `
+    <div class="modal-field"><label>Nombre Completo</label><p>${esc(d.nombre||'—')}</p></div>
+    <div class="modal-field"><label>Cédula</label><p style="font-family:'DM Mono',monospace">${esc(d.cedula||'—')}</p></div>
+    <div class="modal-field"><label>Edad</label><p>${d.edad||'—'} años</p></div>
+    <div class="modal-field"><label>Teléfono</label><p>${esc(d.telefono||'—')}</p></div>
+    <div class="modal-field full"><label>Correo</label><p>${esc(d.correo||'—')}</p></div>
+    <div class="modal-field"><label>Carrera</label><p>${esc(d.carrera||'—')}</p></div>
+    <div class="modal-field"><label>Universidad</label><p>${esc(d.universidad||'—')}</p></div>
+    <div class="modal-field"><label>Semestre</label><p>${esc(d.semestre||'—')}</p></div>
+    <div class="modal-field"><label>Área de Preferencia</label><p>${AREA_LABELS[d.area]||d.area||'—'}</p></div>
+    <div class="modal-field"><label>Fecha de Registro</label><p>${date}</p></div>
+    ${d.motivacion?`<div class="modal-field full"><label>Motivación</label><p style="line-height:1.7;color:rgba(240,250,244,0.8)">${esc(d.motivacion)}</p></div>`:''}
+  `;
+  document.getElementById('modalApproveBtn').onclick = () => { updateEstado(id,'aprobado'); closeModal(); };
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+document.getElementById('modalOverlay').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+
+// ── EXPORT CSV ──
+function exportCSV() {
+  if(!allData.length){ showToast('No hay datos para exportar','error'); return; }
+  const headers = ['Nombre','Cédula','Edad','Teléfono','Correo','Carrera','Universidad','Semestre','Área','Estado','Fecha'];
+  const rows = allData.map(d => {
+    const date = d.timestamp?.toDate ? d.timestamp.toDate().toLocaleDateString('es-PA') : '';
+    return [d.nombre,d.cedula,d.edad,d.telefono,d.correo,d.carrera,d.universidad,d.semestre,AREA_LABELS[d.area]||d.area,d.estado,date].map(v=>`"${(v||'').toString().replace(/"/g,'""')}"`).join(',');
+  });
+  const csv = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob(['\uFEFF'+csv], { type:'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href=url; a.download='voluntarios_terraverde.csv'; a.click();
+  showToast('📥 CSV exportado exitosamente','success');
+}
+
+// ── HELPERS ──
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function capitalizar(s) { return s ? s[0].toUpperCase()+s.slice(1) : ''; }
+function showToast(msg, type='success') {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast '+type+' show';
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// ── INIT ──
+loadData();
+</script>
+</body>
+</html>
