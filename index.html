@@ -209,52 +209,6 @@
     }
     .about-text-block p { color: rgba(240,250,244,0.75); line-height: 1.8; margin-bottom: 16px; font-size: .95rem; }
 
-    /* ── CAROUSEL ── */
-    .carousel-section { padding: 80px 0; }
-    .carousel-wrapper { position: relative; overflow: hidden; border-radius: 24px; margin-top: 48px; }
-    .carousel-track { display: flex; transition: transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
-    .carousel-slide {
-      min-width: 100%; height: 480px; position: relative; overflow: hidden;
-      display: flex; align-items: flex-end;
-    }
-    .slide-bg {
-      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      font-size: 8rem;
-      transition: transform 0.6s ease;
-    }
-    .carousel-slide:hover .slide-bg { transform: scale(1.05); }
-    .slide-1-bg { background: linear-gradient(135deg, #0d5e35 0%, #1a8a52 40%, #0a4528 100%); }
-    .slide-2-bg { background: linear-gradient(135deg, #164a2a 0%, #0f7a42 40%, #0c3820 100%); }
-    .slide-3-bg { background: linear-gradient(135deg, #1a3d1a 0%, #2d8a2d 40%, #122512 100%); }
-    .slide-4-bg { background: linear-gradient(135deg, #0a3530 0%, #0f7060 40%, #082520 100%); }
-    .slide-5-bg { background: linear-gradient(135deg, #2a3d0a 0%, #5a8a1a 40%, #1a2d08 100%); }
-    .slide-caption {
-      position: relative; z-index: 2; padding: 32px;
-      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
-      width: 100%;
-    }
-    .slide-caption h3 { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 700; margin-bottom: 6px; }
-    .slide-caption p { color: rgba(255,255,255,0.75); font-size: .9rem; }
-    .carousel-dots {
-      display: flex; justify-content: center; gap: 10px; margin-top: 24px;
-    }
-    .dot {
-      width: 8px; height: 8px; border-radius: 100px; background: rgba(255,255,255,0.25);
-      cursor: pointer; transition: all .3s; border: none;
-    }
-    .dot.active { width: 28px; background: var(--green-neon); }
-    .carousel-nav {
-      display: flex; justify-content: center; gap: 16px; margin-top: 16px;
-    }
-    .carousel-btn {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: var(--glass-bg); border: 1px solid var(--glass-border);
-      backdrop-filter: blur(12px);
-      color: white; font-size: 1.2rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      transition: all .2s;
-    }
-    .carousel-btn:hover { background: rgba(57,224,122,0.2); border-color: rgba(57,224,122,0.4); }
 
     /* ── FORM SECTION ── */
     .form-section {
@@ -354,14 +308,140 @@
     footer a { color: var(--green-neon); text-decoration: none; }
 
     /* ── MOBILE ── */
-    @media (max-width: 768px) {
-      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
-      .hero-visual { display: none; }
-      .about-grid { grid-template-columns: 1fr; gap: 40px; }
-      .form-card { padding: 32px 24px; }
-      .form-grid { grid-template-columns: 1fr; }
-      nav ul { display: none; }
-    }
+    @media (max-width: 360px) {
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .hero {
+    padding: 90px 0 50px;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  .hero-card {
+    padding: 18px;
+  }
+
+  .hero-card-icon {
+    font-size: 2.5rem;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .stat-num {
+    font-size: 1.3rem;
+  }
+}
+
+
+/* 📱 Móvil general */
+@media (max-width: 480px) {
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .hero-visual {
+    display: block;
+    width: 100%;
+  }
+
+  .hero-card {
+    padding: 20px;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+
+  nav ul {
+    display: none;
+  }
+
+}
+
+
+/* 📱 Tablet */
+@media (max-width: 768px) {
+
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-visual {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .hero-card {
+    padding: 24px;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .form-card {
+    padding: 32px 20px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* 💻 Tablet grande / laptops */
+@media (max-width: 1024px) {
+
+  .hero-inner {
+    gap: 40px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+  }
+
+}
+
+
+/* 🖥️ Pantallas grandes */
+@media (min-width: 1400px) {
+
+  .container {
+    max-width: 1280px;
+  }
+
+}
   </style>
 </head>
 <body>
@@ -446,31 +526,31 @@
       <div class="about-grid">
         <div class="about-features">
           <div class="feature-card">
-            <span class="feature-icon">♻️</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-recycle-icon lucide-recycle"><path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/><path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/><path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/><path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/><path d="m13.378 9.633 4.096 1.098 1.097-4.096"/></svg>
             <div>
               <h3>Talleres de Reciclaje</h3>
               <p>Aprende técnicas prácticas de manejo de residuos y economía circular en talleres dirigidos por expertos.</p>
             </div>
           </div>
           <div class="feature-card">
-            <span class="feature-icon">🌱</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-leaf-icon lucide-leaf"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
             <div>
               <h3>Stands de Biodiversidad</h3>
               <p>Exposiciones interactivas sobre fauna y flora local, con charlas de biólogos y naturalistas de la región.</p>
             </div>
           </div>
           <div class="feature-card">
-            <span class="feature-icon">☀️</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-medal-icon lucide-medal"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"/><path d="M11 12 5.12 2.2"/><path d="m13 12 5.88-9.8"/><path d="M8 7h8"/><circle cx="12" cy="17" r="5"/><path d="M12 18v-2h-.5"/></svg>
             <div>
-              <h3>Energías Renovables</h3>
-              <p>Demostraciones en vivo de tecnologías solares, eólicas y más, pensadas para el hogar y la comunidad.</p>
+              <h3>Concusrsos</h3>
+              <p>Concurso de fotografía, dibujo ambiental, desfile de moda con materiales reciclables y diversas actividades participativas enfocadas en la creatividad y el cuidado del medio ambiente..</p>
             </div>
           </div>
           <div class="feature-card">
-            <span class="feature-icon">🎨</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic-vocal-icon lucide-mic-vocal"><path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12"/><path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5"/><circle cx="16" cy="7" r="5"/></svg>
             <div>
-              <h3>Arte y Naturaleza</h3>
-              <p>Murales, instalaciones y performances artísticos que fusionan la creatividad con el mensaje ambiental.</p>
+              <h3>Presentaciones artísticas</h3>
+              <p>Presentaciones artísticas y culturales, que resaltan nuestras tradiciones y promueven la conciencia ambiental a través de la creatividad..</p>
             </div>
           </div>
         </div>
@@ -479,69 +559,8 @@
           <h3>Nuestra Misión</h3>
           <p>La EcoFeria nace como una iniciativa comunitaria orientada a promover el turismo sostenible, la educación ambiental y el desarrollo local.</p>
           <p>Creemos en el poder de la organización comunitaria, la colaboración y el aprovechamiento responsable de nuestros recursos naturales como motores de cambio y oportunidades para el territorio.</p>
-          <p>Por eso te invitamos a ser parte del equipo que hace posible este evento. Como voluntario, desarrollarás habilidades, adquirirás experiencia práctica y formarás parte de una iniciativa con impacto real.</p>
+          <p>Por eso te invitamos a ser parte del equipo que hace posible este evento.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── GALERÍA / CAROUSEL ── -->
-  <section id="galeria" class="carousel-section">
-    <div class="container">
-      <span class="section-tag">Galería</span>
-      <h2 class="section-title">Momentos que inspiran</h2>
-      <p class="section-sub">Una vista previa de lo que te espera en TerraVerde EcoFeria 2025.</p>
-
-      <div class="carousel-wrapper">
-        <div class="carousel-track" id="carouselTrack">
-
-          <div class="carousel-slide">
-            <div class="slide-bg slide-1-bg"></div>
-            <div class="slide-caption">
-              <h3>Talleres Comunitarios</h3>
-              <p>Manos a la obra con expertos en sostenibilidad y medio ambiente</p>
-            </div>
-          </div>
-
-          <div class="carousel-slide">
-            <div class="slide-bg slide-2-bg">🦋</div>
-            <div class="slide-caption">
-              <h3>Biodiversidad Tropical</h3>
-              <p>Descubre la riqueza natural de nuestra región a través de exhibiciones únicas</p>
-            </div>
-          </div>
-
-          <div class="carousel-slide">
-            <div class="slide-bg slide-3-bg">☀️</div>
-            <div class="slide-caption">
-              <h3>Energía del Futuro</h3>
-              <p>Demos en vivo de paneles solares y tecnologías limpias innovadoras</p>
-            </div>
-          </div>
-
-          <div class="carousel-slide">
-            <div class="slide-bg slide-4-bg">💧</div>
-            <div class="slide-caption">
-              <h3>Agua y Vida</h3>
-              <p>Foro sobre conservación del recurso hídrico y ecosistemas acuáticos</p>
-            </div>
-          </div>
-
-          <div class="carousel-slide">
-            <div class="slide-bg slide-5-bg">🎨</div>
-            <div class="slide-caption">
-              <h3>Arte Verde</h3>
-              <p>Instalaciones artísticas y murales que fusionan creatividad con conciencia ambiental</p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="carousel-dots" id="carouselDots"></div>
-      <div class="carousel-nav">
-        <button class="carousel-btn" id="prevBtn">←</button>
-        <button class="carousel-btn" id="nextBtn">→</button>
       </div>
     </div>
   </section>
@@ -552,7 +571,7 @@
       <div class="form-header">
         <span class="section-tag">Voluntariado</span>
         <h2 class="section-title">Únete a nuestro equipo</h2>
-        <p class="section-sub">Completa el formulario y sé parte del equipo que hace posible TerraVerde EcoFeria 2025. Te contactaremos en breve.</p>
+        <p class="section-sub">Completa el formulario y sé parte del equipo que hace posible la EcoFeria 2026. Te contactaremos en breve.</p>
       </div>
 
       <div class="form-card">
@@ -635,8 +654,7 @@
 <!-- FOOTER -->
 <footer>
   <div class="container">
-    <p>🌿 <strong>TerraVerde EcoFeria 2025</strong> — Juntos por un Planeta Vivo<br/>
-    <a href="admin.html">Panel Administrativo</a> · Hecho con ❤️ por el equipo organizador</p>
+    <p><strong>AGMT-EcoFeria 2026</strong> — © 2026. All rigths reserved. Developed by: fortechdevr@gmail.com<br/></p>
   </div>
 </footer>
 
@@ -649,40 +667,16 @@
 // ── FIREBASE CONFIG ──
 // 🔴 REEMPLAZA ESTOS VALORES CON TUS CREDENCIALES DE FIREBASE
 const firebaseConfig = {
-  apiKey:            "TU_API_KEY_AQUI",
-  authDomain:        "TU_PROJECT_ID.firebaseapp.com",
-  projectId:         "TU_PROJECT_ID",
-  storageBucket:     "TU_PROJECT_ID.appspot.com",
-  messagingSenderId: "TU_MESSAGING_SENDER_ID",
-  appId:             "TU_APP_ID"
+    apiKey: "AIzaSyCrrm66hjskdUoJKWgBy0C8zlyqRLVK4AU",
+    authDomain: "voluntariado-ecoferia2026.firebaseapp.com",
+    projectId: "voluntariado-ecoferia2026",
+    storageBucket: "voluntariado-ecoferia2026.firebasestorage.app",
+    messagingSenderId: "967717337999",
+    appId: "1:967717337999:web:6d2b6126979ac8be7b69fa"
 };
 
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-
-// ── CAROUSEL ──
-const track  = document.getElementById('carouselTrack');
-const dotsEl = document.getElementById('carouselDots');
-let current = 0;
-const slides = track.querySelectorAll('.carousel-slide');
-const total  = slides.length;
-
-slides.forEach((_, i) => {
-  const dot = document.createElement('button');
-  dot.className = 'dot' + (i === 0 ? ' active' : '');
-  dot.onclick = () => goTo(i);
-  dotsEl.appendChild(dot);
-});
-
-function goTo(idx) {
-  current = (idx + total) % total;
-  track.style.transform = `translateX(-${current * 100}%)`;
-  dotsEl.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
-}
-
-document.getElementById('prevBtn').onclick = () => goTo(current - 1);
-document.getElementById('nextBtn').onclick = () => goTo(current + 1);
-setInterval(() => goTo(current + 1), 5000);
 
 // ── FORM ──
 document.getElementById('volunteerForm').addEventListener('submit', async (e) => {
@@ -701,7 +695,6 @@ document.getElementById('volunteerForm').addEventListener('submit', async (e) =>
     correo:       e.target.correo.value.trim(),
     carrera:      e.target.carrera.value.trim(),
     universidad:  e.target.universidad.value.trim(),
-    semestre:     e.target.semestre.value.trim(),
     area:         e.target.area.value,
     motivacion:   e.target.motivacion.value.trim(),
     timestamp:    firebase.firestore.FieldValue.serverTimestamp(),
@@ -711,7 +704,7 @@ document.getElementById('volunteerForm').addEventListener('submit', async (e) =>
   try {
     await db.collection('voluntarios').add(data);
     msg.className = 'form-message success';
-    msg.textContent = '¡Registro exitoso! Te contactaremos pronto. ¡Gracias por unirte a TerraVerde!';
+    msg.textContent = '¡Registro exitoso! Te contactaremos pronto.';
     msg.style.display = 'block';
     e.target.reset();
   } catch (err) {

@@ -5,12 +5,12 @@
 // =====================================================
 
 const firebaseConfig = {
-  apiKey: "TU_API_KEY_AQUI",
-  authDomain: "TU_PROJECT_ID.firebaseapp.com",
-  projectId: "TU_PROJECT_ID",
-  storageBucket: "TU_PROJECT_ID.appspot.com",
-  messagingSenderId: "TU_MESSAGING_SENDER_ID",
-  appId: "TU_APP_ID"
+    apiKey: "AIzaSyCrrm66hjskdUoJKWgBy0C8zlyqRLVK4AU",
+    authDomain: "voluntariado-ecoferia2026.firebaseapp.com",
+    projectId: "voluntariado-ecoferia2026",
+    storageBucket: "voluntariado-ecoferia2026.firebasestorage.app",
+    messagingSenderId: "967717337999",
+    appId: "1:967717337999:web:6d2b6126979ac8be7b69fa"
 };
 
 // IMPORTANTE: En Firestore, crea una colección llamada "voluntarios"
